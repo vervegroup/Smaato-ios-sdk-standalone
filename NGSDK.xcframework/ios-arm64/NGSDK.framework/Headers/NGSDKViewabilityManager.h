@@ -21,6 +21,7 @@
 - (NSString *)getOMIDJS;
 - (id)getAdEvents:(NGSDKOMIDAdSessionWrapper *)omidAdSessionWrapper;
 - (id)getMediaEvents:(NGSDKOMIDAdSessionWrapper *)omidAdSessionWrapper;
+- (id)getNativeDisplayAdSessionConfiguration;
 - (void)reportEvent:(NSString *)eventType;
 
 @end

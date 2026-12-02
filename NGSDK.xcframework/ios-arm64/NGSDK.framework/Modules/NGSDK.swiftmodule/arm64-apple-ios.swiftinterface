@@ -10,6 +10,7 @@ import CoreBluetooth
 import CoreLocation
 import CoreTelephony
 import Foundation
+import ImageIO
 @_exported import NGSDK
 import Network
 import StoreKit
@@ -45,6 +46,28 @@ import _SwiftConcurrencyShims
 }
 extension UIKit.UIViewController {
   @_Concurrency.MainActor @preconcurrency public func showCustomAlert(title: Swift.String, message: Swift.String? = nil, style: UIKit.UIAlertController.Style = .alert, firstAction: UIKit.UIAlertAction? = nil, secondAction: UIKit.UIAlertAction? = nil, completionHandler: (() -> Swift.Void)? = nil)
+}
+@_inheritsConvenienceInitializers @objc public class NGSDKLocationHelper : ObjectiveC.NSObject {
+  @objc(roundedCoordinate:) public static func roundedCoordinate(_ value: Swift.Double) -> Swift.Double
+  @objc(formattedCoordinate:) public static func formattedCoordinate(_ value: Swift.Double) -> Swift.String
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @objc public class NGSDKSkipOffsetResolution : ObjectiveC.NSObject {
+  @objc final public let skipOffset: NGSDKSkipOffset?
+  @objc final public let hasInvalidVASTSkipOffset: Swift.Bool
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class NGSDKSkipOffsetResolver : ObjectiveC.NSObject {
+  @objc(resolveWithSkipOffsetChain:durationString:remoteConfigOffset:remoteConfigPercentage:sdkDefaultOffset:) public static func resolve(skipOffsetChain: [Swift.String], durationString: Swift.String?, remoteConfigOffset: Foundation.NSNumber?, remoteConfigPercentage: Swift.String?, sdkDefaultOffset: Foundation.NSNumber?) -> NGSDKSkipOffsetResolution
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class NGSDKTimeResolver : ObjectiveC.NSObject {
+  public static func absoluteSeconds(from string: Swift.String) -> Swift.Double?
+  @objc(absoluteSecondsFromString:) public static func absoluteSecondsFromString(_ string: Swift.String) -> Foundation.NSNumber?
+  @objc override dynamic public init()
+  @objc deinit
 }
 @_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc public class NGSDKSDKConfig : ObjectiveC.NSObject {
   @objc public static let sharedConfig: NGSDKSDKConfig
@@ -233,9 +256,6 @@ extension NGSDKMRAIDCloseCardView : NGSDKContentInfoViewDelegate {
   }
   @objc deinit
 }
-extension UIKit.UIDevice {
-  @_Concurrency.MainActor @preconcurrency public static let modelName: Swift.String
-}
 public typealias ReportingKey = Swift.String
 @objc public class NGSDKReportingEvent : ObjectiveC.NSObject {
   @objc public var properties: [ReportingKey : Any]?
@@ -249,12 +269,15 @@ public typealias ReportingKey = Swift.String
   @objc public static let shared: NGSDKSKAdNetworkViewController
   public var isStoreKitViewPresented: Swift.Bool {
     get
-    set
   }
   @objc public var avoidAutoStoreKitPresentationAfterReplay: Swift.Bool
   @objc public func presentStoreKitView(productParameters: Swift.Dictionary<Swift.String, Any>, adFormat: Swift.String, isAutoStoreKitView: Swift.Bool, ad: NGSDKAd, rootViewController: UIKit.UIViewController)
   @objc public func presentStoreKitView(productParameters: Swift.Dictionary<Swift.String, Any>, adFormat: Swift.String, isAutoStoreKitView: Swift.Bool, ad: NGSDKAd)
+  @objc public func reportSuppressedClick(adFormat: Swift.String, isAutoStoreKitView: Swift.Bool, ad: NGSDKAd?)
   @objc public func isSKProductViewControllerPresented() -> Swift.Bool
+  @available(*, deprecated, message: "Use cancelStoreKitRequest(for:) when the ad closes")
+  @objc public func resetStoreKitPresentationState()
+  @objc(cancelStoreKitRequestForAd:) public func cancelStoreKitRequest(for ad: NGSDKAd?)
   @objc override dynamic public init()
   @objc deinit
 }
@@ -299,17 +322,12 @@ extension StoreKit.SKStoreProductViewController {
   @objc public static let DEFAULT_REWARDED_HTML_SKIP_OFFSET: Swift.Int
   @objc public static let DEFAULT_SKIP_OFFSET_WITHOUT_ENDCARD: Swift.Int
   @objc public static let DEFAULT_END_CARD_CLOSE_OFFSET: Swift.Int
-  @objc public static let DEFAULT_END_CARD_CLOSE_MAX_OFFSET: Swift.Int
-  @objc public static let DEFAULT_REWARDED_VIDEO_MAX_SKIP_OFFSET: Swift.Int
-  @objc public static let DEFAULT_INTERSTITIAL_VIDEO_MAX_SKIP_OFFSET: Swift.Int
-  @objc public static let DEFAULT_REWARDED_HTML_MAX_SKIP_OFFSET: Swift.Int
-  @objc public static let DEFAULT_INTERSTITIAL_HTML_MAX_SKIP_OFFSET: Swift.Int
+  @objc public static let DEFAULT_REWARDED_VIDEO_SKIP_OFFSET: Swift.Int
   @objc public static let DEFAULT_NATIVE_CLOSE_BUTTON_OFFSET: Swift.Int
   @objc public static let DEFAULT_PC_VIDEO_SKIP_OFFSET: Swift.Int
   @objc public static let DEFAULT_PC_VIDEO_MAX_SKIP_OFFSET_COMPANION: Swift.Int
   @objc public static let DEFAULT_PC_VIDEO_MAX_SKIP_OFFSET_NON_COMPANION: Swift.Int
   @objc public static let DEFAULT_PC_INTERSTITIAL_SKIP_OFFSET: Swift.Int
-  @objc public static let DEFAULT_PC_INTERSTITIAL_MAX_SKIP_OFFSET: Swift.Int
   @objc public static let DEFAULT_PC_END_CARD_CLOSE_DELAY: Swift.Int
   @objc public static let DEFAULT_BC_END_CARD_CLOSE_DELAY: Swift.Int
   @objc public var offset: Foundation.NSNumber?
@@ -333,10 +351,12 @@ extension StoreKit.SKStoreProductViewController {
   @objc public var safeImpressionCounter: [Swift.String : Swift.Int] {
     @objc get
   }
+  @objc public func impressionDepth(zoneID: Swift.String?) -> Swift.Int
   @objc public func setStartSession()
-  @objc public func updateSession(zoneID: Swift.String)
-  @objc public func incrementImpressionCounter(zoneID: Swift.String)
-  @objc public func sessionDuration(zoneID: Swift.String)
+  @objc public func refreshSession()
+  @objc public func updateSession(zoneID: Swift.String?)
+  @objc public func incrementImpressionCounter(zoneID: Swift.String?)
+  @objc public func sessionDuration(zoneID: Swift.String?)
   @objc public func setAgeOfAppSinceCreated()
   @objc public func getAgeOfApp() -> Swift.String
   @objc deinit
@@ -414,7 +434,6 @@ extension StoreKit.SKStoreProductViewController {
   @objc public static var videoSkipOffset: NGSDKSkipOffset
   @objc public static var pcVideoSkipOffset: NGSDKSkipOffset
   @objc public static var interstitialActionBehaviour: NGSDKInterstitialActionBehaviour
-  @objc public static var endCardCloseMaxOffset: NGSDKSkipOffset
   @objc public static var nativeCloseButtonOffset: NGSDKSkipOffset
   @objc public static var audioStatus: NGSDKAudioStatus
   @objc public static var creativeAutoStorekitEnabled: Swift.Bool
@@ -431,6 +450,8 @@ extension StoreKit.SKStoreProductViewController {
   @objc public static var ctaSizeTypeInputValue: Swift.String
   @objc public static var ctaLocationTypeInputValue: Swift.String
   @objc public static var sdkAutoStoreKitDelayInputValue: Swift.Int
+  @objc public static var closeButtonTouchSize: Swift.Int
+  @objc public static var closeButtonInitialTouchSize: Swift.Int
   @objc public static func endCardCloseOffset(adExperience: Swift.String?) -> NGSDKSkipOffset
   @objc override dynamic public init()
   @objc deinit
@@ -448,6 +469,7 @@ extension StoreKit.SKStoreProductViewController {
     get
   }
   @objc public init(type: Swift.String, url: Swift.String, beaconName: Swift.String? = nil)
+  @objc public static let parserErrorType: Swift.String
   @objc public func shouldBeTriggered() -> Swift.Bool
   @objc public func addToTriggeredTrackersList()
   @objc public static func cleanTriggeredTrackersList()
@@ -514,16 +536,22 @@ extension NGSDKCustomCTAView : NGSDKInterruptionDelegate {
     get
   }
 }
-@_inheritsConvenienceInitializers @objc public class NGSDKInterruptionHandler : ObjectiveC.NSObject {
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc public class NGSDKInterruptionHandler : ObjectiveC.NSObject {
   @objc public static let shared: NGSDKInterruptionHandler
   @objc weak public var overlappingElementDelegate: (any NGSDKInterruptionDelegate)?
   @objc weak public var feedbackViewDelegate: (any NGSDKAdFeedbackViewDelegate)?
-  @objc override dynamic public init()
+  @objc override convenience dynamic public init()
   @objc deinit
   @objc public func activateContext(_ context: NGSDKAdContext, with delegate: any NGSDKInterruptionDelegate)
   @objc public func deactivateContext(_ context: NGSDKAdContext)
   @objc public func activeDelegate() -> (any NGSDKInterruptionDelegate)?
   @objc public func hasOnlyAppLifeCycleInterruption() -> Swift.Bool
+  @objc public func hasAdScreenOnTop() -> Swift.Bool
+}
+extension NGSDKInterruptionHandler {
+  @objc dynamic public func appScreenDidCoverAd()
+  @objc dynamic public func appScreenDidUncoverAd()
+  @objc dynamic public func adDidCloseWhileCoveredByAppScreen()
 }
 extension NGSDKInterruptionHandler {
   @objc dynamic public func endCardWillShow()
@@ -534,6 +562,7 @@ extension NGSDKInterruptionHandler {
   public func productViewControllerWillShow()
   public func productViewControllerDidShow(isAutoStoreKitView: Swift.Bool, adFormat: Swift.String)
   public func productViewControllerDidFinish()
+  public func productViewControllerDidNotShow()
   @objc dynamic public func productViewControllerDidFail(error: any Swift.Error)
 }
 extension NGSDKInterruptionHandler : NGSDKAdFeedbackViewDelegate {
@@ -782,6 +811,7 @@ extension UIKit.UILabel {
   @objc public static let AGE_OF_APP: Swift.String
   @objc public static let BEACON_TYPE: Swift.String
   @objc public static let VAST_TRACKER_TYPE: Swift.String
+  @objc public static let IS_AUTO_STOREKIT: Swift.String
   @objc override dynamic public init()
   @objc deinit
 }
@@ -846,6 +876,9 @@ extension UIKit.UILabel {
   @objc public static let SKOVERLAY_AUTOMATIC_CUSTOM_ENDCARD_CLICK: Swift.String
   @objc public static let AUTO_STORE_KIT_IMPRESSION: Swift.String
   @objc public static let AUTO_STORE_KIT_IMPRESSION_ERROR: Swift.String
+  @objc public static let STOREKIT_PRESENTATION_ERROR: Swift.String
+  @objc public static let STOREKIT_LOAD_ERROR: Swift.String
+  @objc public static let STOREKIT_CLICK_SUPPRESSED: Swift.String
   @objc public static let AD_ATTRIBUTION_KIT_AD_TYPE_MACRO: Swift.String
   @objc public static let AD_ATTRIBUTION_KIT_APP_IMPRESSION: Swift.String
   @objc public static let AD_ATTRIBUTION_KIT_APP_IMPRESSION_ERROR: Swift.String
@@ -890,6 +923,7 @@ extension UIKit.UILabel {
   @objc public static let IMPRESSION: Swift.String
   @objc public static let COMPANION_CLICK_THROUGH: Swift.String
   @objc public static let CLICK_TRACKING: Swift.String
+  @objc public static let COMPANION_CLICK_TRACKING: Swift.String
   @objc public static let PROGRESS: Swift.String
   @objc override dynamic public init()
   @objc deinit
@@ -907,6 +941,20 @@ extension UIKit.UILabel {
   @objc public func urlSession(_ session: Foundation.URLSession, task: Foundation.URLSessionTask, willPerformHTTPRedirection response: Foundation.HTTPURLResponse, newRequest request: Foundation.URLRequest, completionHandler: @escaping (Foundation.URLRequest?) -> Swift.Void)
   @objc public func urlSession(_ session: Foundation.URLSession, dataTask: Foundation.URLSessionDataTask, didReceive response: Foundation.URLResponse, completionHandler: @escaping (Foundation.URLSession.ResponseDisposition) -> Swift.Void)
   @objc public func urlSession(_ session: Foundation.URLSession, task: Foundation.URLSessionTask, didCompleteWithError error: (any Swift.Error)?)
+  @objc override dynamic public init()
+  @objc deinit
+}
+@objc @_inheritsConvenienceInitializers @objcMembers public class NGSDKImageLoader : ObjectiveC.NSObject {
+  @objc public static let iconMaximumByteCount: Swift.Int
+  @objc public static let imageMaximumByteCount: Swift.Int
+  @objc public static let maximumSourcePixelCount: CoreFoundation.CGFloat
+  @objc @discardableResult
+  public static func downloadData(from url: Foundation.URL, maximumByteCount: Swift.Int, completion: @escaping (Foundation.Data?, Foundation.URLResponse?, (any Swift.Error)?) -> Swift.Void) -> Foundation.URLSessionDataTask
+  @objc @discardableResult
+  public static func downloadData(with request: Foundation.URLRequest, maximumByteCount: Swift.Int, completion: @escaping (Foundation.Data?, Foundation.URLResponse?, (any Swift.Error)?) -> Swift.Void) -> Foundation.URLSessionDataTask
+  @objc public static func loadImage(from url: Foundation.URL, maximumByteCount: Swift.Int, maximumPixelSize: CoreFoundation.CGFloat, completion: @escaping (UIKit.UIImage?, (any Swift.Error)?) -> Swift.Void)
+  @objc public static func downsampledImage(with data: Foundation.Data, maximumPixelSize: CoreFoundation.CGFloat) -> UIKit.UIImage?
+  @objc public static func isSupportedImage(_ data: Foundation.Data) -> Swift.Bool
   @objc override dynamic public init()
   @objc deinit
 }

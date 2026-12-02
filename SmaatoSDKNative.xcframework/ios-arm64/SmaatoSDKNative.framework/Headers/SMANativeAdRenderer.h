@@ -51,6 +51,12 @@ ad rendering publisher should register a view container with ad content for impr
  */
 - (void)registerViewsForClickAction:(NSArray<UIView *> *_Nonnull)activeViews;
 
+/**
+ Method to stop impression and click tracking on the registered views. Call it when the ad is destroyed
+ or before the container view is reused for another ad.
+ */
+- (void)unregisterViews;
+
 - (void)adMarkupViewWithCompletion:(void (^_Nullable)(UIView *_Nullable rmView))completion;
 
 /**

@@ -16,6 +16,21 @@ typedef NS_ENUM(NSInteger, NGSDKVASTUrlType) {
     NGSDKVASTErrorURL,
 };
 
+typedef NS_ENUM(NSInteger, NGSDKVASTErrorCode) {
+    NGSDKVASTErrorCodeXMLParse = 100,
+    NGSDKVASTErrorCodeSchemaValidation = 101,
+    NGSDKVASTErrorCodeUnexpectedLinearity = 201,
+    NGSDKVASTErrorCodeWrapperGeneral = 300,
+    NGSDKVASTErrorCodeWrapperTimeout = 301,
+    NGSDKVASTErrorCodeWrapperLimitReached = 302,
+    NGSDKVASTErrorCodeNoAdsAfterWrapper = 303,
+    NGSDKVASTErrorCodeMediaFileNotFound = 401,
+    NGSDKVASTErrorCodeMediaFileTimeout = 402,
+    NGSDKVASTErrorCodeNoSupportedMediaFile = 403,
+    NGSDKVASTErrorCodeMediaFileDisplayProblem = 405,
+    NGSDKVASTErrorCodeUndefined = 900,
+};
+
 @protocol NGSDKVASTEventProcessorDelegate <NSObject>
 
 - (void)eventProcessorDidTrackEventType:(NGSDKVASTAdTrackingEventType)event;
@@ -38,6 +53,7 @@ typedef NS_ENUM(NSInteger, NGSDKVASTUrlType) {
 - (void)sendVASTBeaconUrl:(NSString *)url withTrackingType:(NSString *)trackingType beaconName:(NSString *)beaconName;
 // sends the set of http requests to supplied URLs, used for Impressions, ClickTracking, and Errors.
 - (void)sendVASTUrls:(NSArray *)urls withType:(NGSDKVASTUrlType)type;
+- (void)sendVASTErrorUrls:(NSArray *)urls withType:(NGSDKVASTUrlType)type errorCode:(NGSDKVASTErrorCode)errorCode;
 
 - (void)setCustomEvents:(NSArray<NGSDKVASTTracking *> *)events;
 

@@ -94,6 +94,7 @@ FOUNDATION_EXPORT const unsigned char NGSDKVersionString[];
 #import "NGSDKAdModel.h"
 #import "NGSDKDataModel.h"
 #import "NGSDKAd.h"
+#import "NGSDKAdExperienceManager.h"
 #import "NGSDKAdView.h"
 #import "NGSDKStarRatingView.h"
 #import "NGSDKViewabilityManager.h"
@@ -131,10 +132,11 @@ FOUNDATION_EXPORT const unsigned char NGSDKVersionString[];
 @class NGSDKReportingManager;
 @class NGSDKAdAttributionCustomClickAdsWrapper;
 
-typedef NS_ENUM(NSInteger, SDKIntegrationType) {
-    SDKIntegrationTypeNGSDK = 0,
-    SDKIntegrationTypeSmaato = 1
-};
+typedef NS_ENUM(NSInteger, NGSDKSDKIntegrationType) {
+    SDKIntegrationTypeNGSDK NS_SWIFT_NAME(NGSDK) = 0,
+    SDKIntegrationTypeSmaato NS_SWIFT_NAME(smaato) = 1
+} NS_SWIFT_NAME(SDKIntegrationType);
+typedef NGSDKSDKIntegrationType SDKIntegrationType;
 
 typedef enum {
     NGSDKAudioStatusMuted,
@@ -192,14 +194,14 @@ static const unsigned int MRAID_320x100 = 28;
 static const unsigned int MRAID_480x320 = 29;
 static const unsigned int VAST_MRECT = 4;
 static const unsigned int VAST_INTERSTITIAL = 15;
-static const unsigned int VAST_REWARDED = 15;
+static const unsigned int VAST_REWARDED __attribute__((deprecated("Use VAST_INTERSTITIAL instead."))) = 15;
 static const unsigned int NON_DEFINED = 0;
 
 typedef void (^NGSDKCompletionBlock)(BOOL);
 
 @interface NGSDK : NSObject
 
-@property (nonatomic, assign) SDKIntegrationType sdkIntegrationType;
+@property (nonatomic, assign) NGSDKSDKIntegrationType sdkIntegrationType;
 
 + (void)setCoppa:(BOOL)enabled;
 + (void)setTargeting:(NGSDKTargetingModel *)targeting;
@@ -215,12 +217,14 @@ typedef void (^NGSDKCompletionBlock)(BOOL);
 + (NSString*)getCustomRequestSignalData;
 + (NSString*)getMinimizedCustomRequestSignalData;
 + (NSString*)getCustomRequestSignalData:(NSString*) mediationVendorName;
++ (NSString*)getCustomRequestSignalData:(NSString*) mediationVendorName mediationAdUnitID:(NSString*) mediationAdUnitID;
 + (NSString*)getEncodedCustomRequestSignalData;
 + (NSString*)getEncodedMinimizedCustomRequestSignalData;
 + (NSString*)getEncodedCustomRequestSignalData:(NSString*) mediationVendorName;
++ (NSString*)getEncodedCustomRequestSignalData:(NSString*) mediationVendorName mediationAdUnitID:(NSString*) mediationAdUnitID;
 + (void)setReporting:(BOOL)enabled;
 + (void)rightToBeForgotten;
-+ (void)setIntegrationType:(SDKIntegrationType)integrationType;
-+ (SDKIntegrationType)getIntegrationType;
++ (void)setIntegrationType:(NGSDKSDKIntegrationType)integrationType;
++ (NGSDKSDKIntegrationType)getIntegrationType;
 
 @end

@@ -472,6 +472,8 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, copy) NSString * _No
 + (NSString * _Nonnull)BEACON_TYPE SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, copy) NSString * _Nonnull VAST_TRACKER_TYPE;)
 + (NSString * _Nonnull)VAST_TRACKER_TYPE SWIFT_WARN_UNUSED_RESULT;
+SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, copy) NSString * _Nonnull IS_AUTO_STOREKIT;)
++ (NSString * _Nonnull)IS_AUTO_STOREKIT SWIFT_WARN_UNUSED_RESULT;
 - (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
 @end
 
@@ -606,6 +608,12 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, copy) NSString * _No
 + (NSString * _Nonnull)AUTO_STORE_KIT_IMPRESSION SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, copy) NSString * _Nonnull AUTO_STORE_KIT_IMPRESSION_ERROR;)
 + (NSString * _Nonnull)AUTO_STORE_KIT_IMPRESSION_ERROR SWIFT_WARN_UNUSED_RESULT;
+SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, copy) NSString * _Nonnull STOREKIT_PRESENTATION_ERROR;)
++ (NSString * _Nonnull)STOREKIT_PRESENTATION_ERROR SWIFT_WARN_UNUSED_RESULT;
+SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, copy) NSString * _Nonnull STOREKIT_LOAD_ERROR;)
++ (NSString * _Nonnull)STOREKIT_LOAD_ERROR SWIFT_WARN_UNUSED_RESULT;
+SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, copy) NSString * _Nonnull STOREKIT_CLICK_SUPPRESSED;)
++ (NSString * _Nonnull)STOREKIT_CLICK_SUPPRESSED SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, copy) NSString * _Nonnull AD_ATTRIBUTION_KIT_AD_TYPE_MACRO;)
 + (NSString * _Nonnull)AD_ATTRIBUTION_KIT_AD_TYPE_MACRO SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, copy) NSString * _Nonnull AD_ATTRIBUTION_KIT_APP_IMPRESSION;)
@@ -837,9 +845,6 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, strong) NGSDKSkipOffset * _Non
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class) NGSDKInterstitialActionBehaviour interstitialActionBehaviour;)
 + (NGSDKInterstitialActionBehaviour)interstitialActionBehaviour SWIFT_WARN_UNUSED_RESULT;
 + (void)setInterstitialActionBehaviour:(NGSDKInterstitialActionBehaviour)value;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, strong) NGSDKSkipOffset * _Nonnull endCardCloseMaxOffset;)
-+ (NGSDKSkipOffset * _Nonnull)endCardCloseMaxOffset SWIFT_WARN_UNUSED_RESULT;
-+ (void)setEndCardCloseMaxOffset:(NGSDKSkipOffset * _Nonnull)value;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, strong) NGSDKSkipOffset * _Nonnull nativeCloseButtonOffset;)
 + (NGSDKSkipOffset * _Nonnull)nativeCloseButtonOffset SWIFT_WARN_UNUSED_RESULT;
 + (void)setNativeCloseButtonOffset:(NGSDKSkipOffset * _Nonnull)value;
@@ -888,6 +893,12 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, copy) NSString * _Nonnull ctaL
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class) NSInteger sdkAutoStoreKitDelayInputValue;)
 + (NSInteger)sdkAutoStoreKitDelayInputValue SWIFT_WARN_UNUSED_RESULT;
 + (void)setSdkAutoStoreKitDelayInputValue:(NSInteger)value;
+SWIFT_CLASS_PROPERTY(@property (nonatomic, class) NSInteger closeButtonTouchSize;)
++ (NSInteger)closeButtonTouchSize SWIFT_WARN_UNUSED_RESULT;
++ (void)setCloseButtonTouchSize:(NSInteger)value;
+SWIFT_CLASS_PROPERTY(@property (nonatomic, class) NSInteger closeButtonInitialTouchSize;)
++ (NSInteger)closeButtonInitialTouchSize SWIFT_WARN_UNUSED_RESULT;
++ (void)setCloseButtonInitialTouchSize:(NSInteger)value;
 + (NGSDKSkipOffset * _Nonnull)endCardCloseOffsetWithAdExperience:(NSString * _Nullable)adExperience SWIFT_WARN_UNUSED_RESULT;
 - (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
 @end
@@ -965,6 +976,27 @@ typedef SWIFT_ENUM_NAMED(NSInteger, NGSDKGDPRk, "NGSDKGDPRKeys", open) {
   NGSDKGDPRkGPPID = 9,
 };
 
+@class NSURL;
+@class NSData;
+@class NSURLResponse;
+@class NSURLSessionDataTask;
+@class NSURLRequest;
+SWIFT_CLASS("_TtC5NGSDK16NGSDKImageLoader")
+@interface NGSDKImageLoader : NSObject
+SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly) NSInteger iconMaximumByteCount;)
++ (NSInteger)iconMaximumByteCount SWIFT_WARN_UNUSED_RESULT;
+SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly) NSInteger imageMaximumByteCount;)
++ (NSInteger)imageMaximumByteCount SWIFT_WARN_UNUSED_RESULT;
+SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly) CGFloat maximumSourcePixelCount;)
++ (CGFloat)maximumSourcePixelCount SWIFT_WARN_UNUSED_RESULT;
++ (NSURLSessionDataTask * _Nonnull)downloadDataFrom:(NSURL * _Nonnull)url maximumByteCount:(NSInteger)maximumByteCount completion:(void (^ _Nonnull)(NSData * _Nullable, NSURLResponse * _Nullable, NSError * _Nullable))completion;
++ (NSURLSessionDataTask * _Nonnull)downloadDataWith:(NSURLRequest * _Nonnull)request maximumByteCount:(NSInteger)maximumByteCount completion:(void (^ _Nonnull)(NSData * _Nullable, NSURLResponse * _Nullable, NSError * _Nullable))completion;
++ (void)loadImageFrom:(NSURL * _Nonnull)url maximumByteCount:(NSInteger)maximumByteCount maximumPixelSize:(CGFloat)maximumPixelSize completion:(void (^ _Nonnull)(UIImage * _Nullable, NSError * _Nullable))completion;
++ (UIImage * _Nullable)downsampledImageWith:(NSData * _Nonnull)data maximumPixelSize:(CGFloat)maximumPixelSize SWIFT_WARN_UNUSED_RESULT;
++ (BOOL)isSupportedImage:(NSData * _Nonnull)data SWIFT_WARN_UNUSED_RESULT;
+- (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
+@end
+
 SWIFT_CLASS("_TtC5NGSDK24NGSDKImpressionConstants")
 @interface NGSDKImpressionConstants : NSObject
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, copy) NSString * _Nonnull PLACEMENT_POSITION_UNKNOWN;)
@@ -1009,13 +1041,14 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) NGSDKInterru
 + (NGSDKInterruptionHandler * _Nonnull)shared SWIFT_WARN_UNUSED_RESULT;
 @property (nonatomic, weak) id <NGSDKInterruptionDelegate> _Nullable overlappingElementDelegate;
 @property (nonatomic, weak) id <NGSDKAdFeedbackViewDelegate> _Nullable feedbackViewDelegate;
-- (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
+- (nonnull instancetype)init;
 /// Assigns the delegate for <code>context</code> and pushes it on the active stack.
 - (void)activateContext:(enum NGSDKAdContext)context with:(id <NGSDKInterruptionDelegate> _Nonnull)delegate;
 /// Removes the context from the stack.
 - (void)deactivateContext:(enum NGSDKAdContext)context;
 - (id <NGSDKInterruptionDelegate> _Nullable)activeDelegate SWIFT_WARN_UNUSED_RESULT;
 - (BOOL)hasOnlyAppLifeCycleInterruption SWIFT_WARN_UNUSED_RESULT;
+- (BOOL)hasAdScreenOnTop SWIFT_WARN_UNUSED_RESULT;
 @end
 
 @interface NGSDKInterruptionHandler (SWIFT_EXTENSION(NGSDK))
@@ -1024,7 +1057,10 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) NGSDKInterru
 @end
 
 @interface NGSDKInterruptionHandler (SWIFT_EXTENSION(NGSDK))
-- (void)productViewControllerDidFailWithError:(NSError * _Nonnull)error;
+- (void)appScreenDidCoverAd;
+- (void)appScreenDidUncoverAd;
+/// The ad closed while covered, so it never comes back to give the focus to
+- (void)adDidCloseWhileCoveredByAppScreen;
 @end
 
 @interface NGSDKInterruptionHandler (SWIFT_EXTENSION(NGSDK)) <NGSDKAdFeedbackViewDelegate>
@@ -1035,7 +1071,10 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) NGSDKInterru
 - (void)adFeedbackViewDidDismiss;
 @end
 
-@class NSData;
+@interface NGSDKInterruptionHandler (SWIFT_EXTENSION(NGSDK))
+- (void)productViewControllerDidFailWithError:(NSError * _Nonnull)error;
+@end
+
 @protocol NGSDKInterstitialAdDelegate;
 SWIFT_CLASS("_TtC5NGSDK19NGSDKInterstitialAd")
 @interface NGSDKInterstitialAd : NSObject
@@ -1095,6 +1134,13 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) NGSDKLocatio
 + (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
 @property (nonatomic) BOOL locationTrackingEnabled;
 @property (nonatomic) BOOL locationUpdatesEnabled;
+@end
+
+SWIFT_CLASS("_TtC5NGSDK19NGSDKLocationHelper")
+@interface NGSDKLocationHelper : NSObject
++ (double)roundedCoordinate:(double)value SWIFT_WARN_UNUSED_RESULT;
++ (NSString * _Nonnull)formattedCoordinate:(double)value SWIFT_WARN_UNUSED_RESULT;
+- (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
 @end
 
 SWIFT_CLASS("_TtC5NGSDK11NGSDKLogger")
@@ -1267,7 +1313,10 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) NGSDKSKAdNet
 @property (nonatomic) BOOL avoidAutoStoreKitPresentationAfterReplay;
 - (void)presentStoreKitViewWithProductParameters:(NSDictionary<NSString *, id> * _Nonnull)productParameters adFormat:(NSString * _Nonnull)adFormat isAutoStoreKitView:(BOOL)isAutoStoreKitView ad:(NGSDKAd * _Nonnull)ad rootViewController:(UIViewController * _Nonnull)rootViewController;
 - (void)presentStoreKitViewWithProductParameters:(NSDictionary<NSString *, id> * _Nonnull)productParameters adFormat:(NSString * _Nonnull)adFormat isAutoStoreKitView:(BOOL)isAutoStoreKitView ad:(NGSDKAd * _Nonnull)ad;
+- (void)reportSuppressedClickWithAdFormat:(NSString * _Nonnull)adFormat isAutoStoreKitView:(BOOL)isAutoStoreKitView ad:(NGSDKAd * _Nullable)ad;
 - (BOOL)isSKProductViewControllerPresented SWIFT_WARN_UNUSED_RESULT;
+- (void)resetStoreKitPresentationState SWIFT_DEPRECATED_MSG("Use cancelStoreKitRequest(for:) when the ad closes");
+- (void)cancelStoreKitRequestForAd:(NGSDKAd * _Nullable)ad;
 - (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
 @end
 
@@ -1290,10 +1339,13 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) NGSDKSession
 - (nonnull instancetype)init SWIFT_UNAVAILABLE;
 + (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
 @property (nonatomic, readonly, copy) NSDictionary<NSString *, NSNumber *> * _Nonnull safeImpressionCounter;
+- (NSInteger)impressionDepthWithZoneID:(NSString * _Nullable)zoneID SWIFT_WARN_UNUSED_RESULT;
 - (void)setStartSession;
-- (void)updateSessionWithZoneID:(NSString * _Nonnull)zoneID;
-- (void)incrementImpressionCounterWithZoneID:(NSString * _Nonnull)zoneID;
-- (void)sessionDurationWithZoneID:(NSString * _Nonnull)zoneID;
+/// Applies the session boundary and refreshes <code>sessionDuration</code> before an ad request reads it.
+- (void)refreshSession;
+- (void)updateSessionWithZoneID:(NSString * _Nullable)zoneID;
+- (void)incrementImpressionCounterWithZoneID:(NSString * _Nullable)zoneID;
+- (void)sessionDurationWithZoneID:(NSString * _Nullable)zoneID;
 - (void)setAgeOfAppSinceCreated;
 - (NSString * _Nonnull)getAgeOfApp SWIFT_WARN_UNUSED_RESULT;
 @end
@@ -1357,16 +1409,8 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly) NSInteger DEFAULT_SK
 + (NSInteger)DEFAULT_SKIP_OFFSET_WITHOUT_ENDCARD SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly) NSInteger DEFAULT_END_CARD_CLOSE_OFFSET;)
 + (NSInteger)DEFAULT_END_CARD_CLOSE_OFFSET SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly) NSInteger DEFAULT_END_CARD_CLOSE_MAX_OFFSET;)
-+ (NSInteger)DEFAULT_END_CARD_CLOSE_MAX_OFFSET SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly) NSInteger DEFAULT_REWARDED_VIDEO_MAX_SKIP_OFFSET;)
-+ (NSInteger)DEFAULT_REWARDED_VIDEO_MAX_SKIP_OFFSET SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly) NSInteger DEFAULT_INTERSTITIAL_VIDEO_MAX_SKIP_OFFSET;)
-+ (NSInteger)DEFAULT_INTERSTITIAL_VIDEO_MAX_SKIP_OFFSET SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly) NSInteger DEFAULT_REWARDED_HTML_MAX_SKIP_OFFSET;)
-+ (NSInteger)DEFAULT_REWARDED_HTML_MAX_SKIP_OFFSET SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly) NSInteger DEFAULT_INTERSTITIAL_HTML_MAX_SKIP_OFFSET;)
-+ (NSInteger)DEFAULT_INTERSTITIAL_HTML_MAX_SKIP_OFFSET SWIFT_WARN_UNUSED_RESULT;
+SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly) NSInteger DEFAULT_REWARDED_VIDEO_SKIP_OFFSET;)
++ (NSInteger)DEFAULT_REWARDED_VIDEO_SKIP_OFFSET SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly) NSInteger DEFAULT_NATIVE_CLOSE_BUTTON_OFFSET;)
 + (NSInteger)DEFAULT_NATIVE_CLOSE_BUTTON_OFFSET SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly) NSInteger DEFAULT_PC_VIDEO_SKIP_OFFSET;)
@@ -1377,8 +1421,6 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly) NSInteger DEFAULT_PC
 + (NSInteger)DEFAULT_PC_VIDEO_MAX_SKIP_OFFSET_NON_COMPANION SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly) NSInteger DEFAULT_PC_INTERSTITIAL_SKIP_OFFSET;)
 + (NSInteger)DEFAULT_PC_INTERSTITIAL_SKIP_OFFSET SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly) NSInteger DEFAULT_PC_INTERSTITIAL_MAX_SKIP_OFFSET;)
-+ (NSInteger)DEFAULT_PC_INTERSTITIAL_MAX_SKIP_OFFSET SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly) NSInteger DEFAULT_PC_END_CARD_CLOSE_DELAY;)
 + (NSInteger)DEFAULT_PC_END_CARD_CLOSE_DELAY SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly) NSInteger DEFAULT_BC_END_CARD_CLOSE_DELAY;)
@@ -1393,6 +1435,20 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly) NSInteger DEFAULT_BC
 + (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
 @end
 
+SWIFT_CLASS("_TtC5NGSDK25NGSDKSkipOffsetResolution")
+@interface NGSDKSkipOffsetResolution : NSObject
+@property (nonatomic, readonly, strong) NGSDKSkipOffset * _Nullable skipOffset;
+@property (nonatomic, readonly) BOOL hasInvalidVASTSkipOffset;
+- (nonnull instancetype)init SWIFT_UNAVAILABLE;
++ (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
+@end
+
+SWIFT_CLASS("_TtC5NGSDK23NGSDKSkipOffsetResolver")
+@interface NGSDKSkipOffsetResolver : NSObject
++ (NGSDKSkipOffsetResolution * _Nonnull)resolveWithSkipOffsetChain:(NSArray<NSString *> * _Nonnull)skipOffsetChain durationString:(NSString * _Nullable)durationString remoteConfigOffset:(NSNumber * _Nullable)remoteConfigOffset remoteConfigPercentage:(NSString * _Nullable)remoteConfigPercentage sdkDefaultOffset:(NSNumber * _Nullable)sdkDefaultOffset SWIFT_WARN_UNUSED_RESULT;
+- (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
+@end
+
 SWIFT_CLASS("_TtC5NGSDK19NGSDKTargetingModel")
 @interface NGSDKTargetingModel : NSObject
 @property (nonatomic, strong) NSNumber * _Nullable age;
@@ -1401,14 +1457,17 @@ SWIFT_CLASS("_TtC5NGSDK19NGSDKTargetingModel")
 - (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
 @end
 
+SWIFT_CLASS("_TtC5NGSDK17NGSDKTimeResolver")
+@interface NGSDKTimeResolver : NSObject
++ (NSNumber * _Nullable)absoluteSecondsFromString:(NSString * _Nonnull)string SWIFT_WARN_UNUSED_RESULT;
+- (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
+@end
+
 @protocol NGSDKURLRedirectorDelegate;
 @class NGSDKSkAdNetworkModel;
 @class NSURLSession;
 @class NSURLSessionTask;
 @class NSHTTPURLResponse;
-@class NSURLRequest;
-@class NSURLSessionDataTask;
-@class NSURLResponse;
 SWIFT_CLASS("_TtC5NGSDK18NGSDKURLRedirector")
 @interface NGSDKURLRedirector : NSObject <NSURLSessionDataDelegate>
 @property (nonatomic, weak) id <NGSDKURLRedirectorDelegate> _Nullable delegate;
@@ -1445,6 +1504,8 @@ SWIFT_CLASS("_TtC5NGSDK16NGSDKVASTTracker")
 @property (nonatomic, readonly, copy) NSString * _Nonnull url;
 @property (nonatomic, readonly, copy) NSString * _Nullable beaconName;
 - (nonnull instancetype)initWithType:(NSString * _Nonnull)type url:(NSString * _Nonnull)url beaconName:(NSString * _Nullable)beaconName OBJC_DESIGNATED_INITIALIZER;
+SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, copy) NSString * _Nonnull parserErrorType;)
++ (NSString * _Nonnull)parserErrorType SWIFT_WARN_UNUSED_RESULT;
 - (BOOL)shouldBeTriggered SWIFT_WARN_UNUSED_RESULT;
 - (void)addToTriggeredTrackersList;
 + (void)cleanTriggeredTrackersList;
@@ -1488,6 +1549,8 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, copy) NSString * _No
 + (NSString * _Nonnull)COMPANION_CLICK_THROUGH SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, copy) NSString * _Nonnull CLICK_TRACKING;)
 + (NSString * _Nonnull)CLICK_TRACKING SWIFT_WARN_UNUSED_RESULT;
+SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, copy) NSString * _Nonnull COMPANION_CLICK_TRACKING;)
++ (NSString * _Nonnull)COMPANION_CLICK_TRACKING SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, copy) NSString * _Nonnull PROGRESS;)
 + (NSString * _Nonnull)PROGRESS SWIFT_WARN_UNUSED_RESULT;
 - (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
@@ -1975,6 +2038,8 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, copy) NSString * _No
 + (NSString * _Nonnull)BEACON_TYPE SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, copy) NSString * _Nonnull VAST_TRACKER_TYPE;)
 + (NSString * _Nonnull)VAST_TRACKER_TYPE SWIFT_WARN_UNUSED_RESULT;
+SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, copy) NSString * _Nonnull IS_AUTO_STOREKIT;)
++ (NSString * _Nonnull)IS_AUTO_STOREKIT SWIFT_WARN_UNUSED_RESULT;
 - (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
 @end
 
@@ -2109,6 +2174,12 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, copy) NSString * _No
 + (NSString * _Nonnull)AUTO_STORE_KIT_IMPRESSION SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, copy) NSString * _Nonnull AUTO_STORE_KIT_IMPRESSION_ERROR;)
 + (NSString * _Nonnull)AUTO_STORE_KIT_IMPRESSION_ERROR SWIFT_WARN_UNUSED_RESULT;
+SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, copy) NSString * _Nonnull STOREKIT_PRESENTATION_ERROR;)
++ (NSString * _Nonnull)STOREKIT_PRESENTATION_ERROR SWIFT_WARN_UNUSED_RESULT;
+SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, copy) NSString * _Nonnull STOREKIT_LOAD_ERROR;)
++ (NSString * _Nonnull)STOREKIT_LOAD_ERROR SWIFT_WARN_UNUSED_RESULT;
+SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, copy) NSString * _Nonnull STOREKIT_CLICK_SUPPRESSED;)
++ (NSString * _Nonnull)STOREKIT_CLICK_SUPPRESSED SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, copy) NSString * _Nonnull AD_ATTRIBUTION_KIT_AD_TYPE_MACRO;)
 + (NSString * _Nonnull)AD_ATTRIBUTION_KIT_AD_TYPE_MACRO SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, copy) NSString * _Nonnull AD_ATTRIBUTION_KIT_APP_IMPRESSION;)
@@ -2340,9 +2411,6 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, strong) NGSDKSkipOffset * _Non
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class) NGSDKInterstitialActionBehaviour interstitialActionBehaviour;)
 + (NGSDKInterstitialActionBehaviour)interstitialActionBehaviour SWIFT_WARN_UNUSED_RESULT;
 + (void)setInterstitialActionBehaviour:(NGSDKInterstitialActionBehaviour)value;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, strong) NGSDKSkipOffset * _Nonnull endCardCloseMaxOffset;)
-+ (NGSDKSkipOffset * _Nonnull)endCardCloseMaxOffset SWIFT_WARN_UNUSED_RESULT;
-+ (void)setEndCardCloseMaxOffset:(NGSDKSkipOffset * _Nonnull)value;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, strong) NGSDKSkipOffset * _Nonnull nativeCloseButtonOffset;)
 + (NGSDKSkipOffset * _Nonnull)nativeCloseButtonOffset SWIFT_WARN_UNUSED_RESULT;
 + (void)setNativeCloseButtonOffset:(NGSDKSkipOffset * _Nonnull)value;
@@ -2391,6 +2459,12 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, copy) NSString * _Nonnull ctaL
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class) NSInteger sdkAutoStoreKitDelayInputValue;)
 + (NSInteger)sdkAutoStoreKitDelayInputValue SWIFT_WARN_UNUSED_RESULT;
 + (void)setSdkAutoStoreKitDelayInputValue:(NSInteger)value;
+SWIFT_CLASS_PROPERTY(@property (nonatomic, class) NSInteger closeButtonTouchSize;)
++ (NSInteger)closeButtonTouchSize SWIFT_WARN_UNUSED_RESULT;
++ (void)setCloseButtonTouchSize:(NSInteger)value;
+SWIFT_CLASS_PROPERTY(@property (nonatomic, class) NSInteger closeButtonInitialTouchSize;)
++ (NSInteger)closeButtonInitialTouchSize SWIFT_WARN_UNUSED_RESULT;
++ (void)setCloseButtonInitialTouchSize:(NSInteger)value;
 + (NGSDKSkipOffset * _Nonnull)endCardCloseOffsetWithAdExperience:(NSString * _Nullable)adExperience SWIFT_WARN_UNUSED_RESULT;
 - (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
 @end
@@ -2468,6 +2542,27 @@ typedef SWIFT_ENUM_NAMED(NSInteger, NGSDKGDPRk, "NGSDKGDPRKeys", open) {
   NGSDKGDPRkGPPID = 9,
 };
 
+@class NSURL;
+@class NSData;
+@class NSURLResponse;
+@class NSURLSessionDataTask;
+@class NSURLRequest;
+SWIFT_CLASS("_TtC5NGSDK16NGSDKImageLoader")
+@interface NGSDKImageLoader : NSObject
+SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly) NSInteger iconMaximumByteCount;)
++ (NSInteger)iconMaximumByteCount SWIFT_WARN_UNUSED_RESULT;
+SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly) NSInteger imageMaximumByteCount;)
++ (NSInteger)imageMaximumByteCount SWIFT_WARN_UNUSED_RESULT;
+SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly) CGFloat maximumSourcePixelCount;)
++ (CGFloat)maximumSourcePixelCount SWIFT_WARN_UNUSED_RESULT;
++ (NSURLSessionDataTask * _Nonnull)downloadDataFrom:(NSURL * _Nonnull)url maximumByteCount:(NSInteger)maximumByteCount completion:(void (^ _Nonnull)(NSData * _Nullable, NSURLResponse * _Nullable, NSError * _Nullable))completion;
++ (NSURLSessionDataTask * _Nonnull)downloadDataWith:(NSURLRequest * _Nonnull)request maximumByteCount:(NSInteger)maximumByteCount completion:(void (^ _Nonnull)(NSData * _Nullable, NSURLResponse * _Nullable, NSError * _Nullable))completion;
++ (void)loadImageFrom:(NSURL * _Nonnull)url maximumByteCount:(NSInteger)maximumByteCount maximumPixelSize:(CGFloat)maximumPixelSize completion:(void (^ _Nonnull)(UIImage * _Nullable, NSError * _Nullable))completion;
++ (UIImage * _Nullable)downsampledImageWith:(NSData * _Nonnull)data maximumPixelSize:(CGFloat)maximumPixelSize SWIFT_WARN_UNUSED_RESULT;
++ (BOOL)isSupportedImage:(NSData * _Nonnull)data SWIFT_WARN_UNUSED_RESULT;
+- (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
+@end
+
 SWIFT_CLASS("_TtC5NGSDK24NGSDKImpressionConstants")
 @interface NGSDKImpressionConstants : NSObject
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, copy) NSString * _Nonnull PLACEMENT_POSITION_UNKNOWN;)
@@ -2512,13 +2607,14 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) NGSDKInterru
 + (NGSDKInterruptionHandler * _Nonnull)shared SWIFT_WARN_UNUSED_RESULT;
 @property (nonatomic, weak) id <NGSDKInterruptionDelegate> _Nullable overlappingElementDelegate;
 @property (nonatomic, weak) id <NGSDKAdFeedbackViewDelegate> _Nullable feedbackViewDelegate;
-- (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
+- (nonnull instancetype)init;
 /// Assigns the delegate for <code>context</code> and pushes it on the active stack.
 - (void)activateContext:(enum NGSDKAdContext)context with:(id <NGSDKInterruptionDelegate> _Nonnull)delegate;
 /// Removes the context from the stack.
 - (void)deactivateContext:(enum NGSDKAdContext)context;
 - (id <NGSDKInterruptionDelegate> _Nullable)activeDelegate SWIFT_WARN_UNUSED_RESULT;
 - (BOOL)hasOnlyAppLifeCycleInterruption SWIFT_WARN_UNUSED_RESULT;
+- (BOOL)hasAdScreenOnTop SWIFT_WARN_UNUSED_RESULT;
 @end
 
 @interface NGSDKInterruptionHandler (SWIFT_EXTENSION(NGSDK))
@@ -2527,7 +2623,10 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) NGSDKInterru
 @end
 
 @interface NGSDKInterruptionHandler (SWIFT_EXTENSION(NGSDK))
-- (void)productViewControllerDidFailWithError:(NSError * _Nonnull)error;
+- (void)appScreenDidCoverAd;
+- (void)appScreenDidUncoverAd;
+/// The ad closed while covered, so it never comes back to give the focus to
+- (void)adDidCloseWhileCoveredByAppScreen;
 @end
 
 @interface NGSDKInterruptionHandler (SWIFT_EXTENSION(NGSDK)) <NGSDKAdFeedbackViewDelegate>
@@ -2538,7 +2637,10 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) NGSDKInterru
 - (void)adFeedbackViewDidDismiss;
 @end
 
-@class NSData;
+@interface NGSDKInterruptionHandler (SWIFT_EXTENSION(NGSDK))
+- (void)productViewControllerDidFailWithError:(NSError * _Nonnull)error;
+@end
+
 @protocol NGSDKInterstitialAdDelegate;
 SWIFT_CLASS("_TtC5NGSDK19NGSDKInterstitialAd")
 @interface NGSDKInterstitialAd : NSObject
@@ -2598,6 +2700,13 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) NGSDKLocatio
 + (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
 @property (nonatomic) BOOL locationTrackingEnabled;
 @property (nonatomic) BOOL locationUpdatesEnabled;
+@end
+
+SWIFT_CLASS("_TtC5NGSDK19NGSDKLocationHelper")
+@interface NGSDKLocationHelper : NSObject
++ (double)roundedCoordinate:(double)value SWIFT_WARN_UNUSED_RESULT;
++ (NSString * _Nonnull)formattedCoordinate:(double)value SWIFT_WARN_UNUSED_RESULT;
+- (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
 @end
 
 SWIFT_CLASS("_TtC5NGSDK11NGSDKLogger")
@@ -2770,7 +2879,10 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) NGSDKSKAdNet
 @property (nonatomic) BOOL avoidAutoStoreKitPresentationAfterReplay;
 - (void)presentStoreKitViewWithProductParameters:(NSDictionary<NSString *, id> * _Nonnull)productParameters adFormat:(NSString * _Nonnull)adFormat isAutoStoreKitView:(BOOL)isAutoStoreKitView ad:(NGSDKAd * _Nonnull)ad rootViewController:(UIViewController * _Nonnull)rootViewController;
 - (void)presentStoreKitViewWithProductParameters:(NSDictionary<NSString *, id> * _Nonnull)productParameters adFormat:(NSString * _Nonnull)adFormat isAutoStoreKitView:(BOOL)isAutoStoreKitView ad:(NGSDKAd * _Nonnull)ad;
+- (void)reportSuppressedClickWithAdFormat:(NSString * _Nonnull)adFormat isAutoStoreKitView:(BOOL)isAutoStoreKitView ad:(NGSDKAd * _Nullable)ad;
 - (BOOL)isSKProductViewControllerPresented SWIFT_WARN_UNUSED_RESULT;
+- (void)resetStoreKitPresentationState SWIFT_DEPRECATED_MSG("Use cancelStoreKitRequest(for:) when the ad closes");
+- (void)cancelStoreKitRequestForAd:(NGSDKAd * _Nullable)ad;
 - (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
 @end
 
@@ -2793,10 +2905,13 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) NGSDKSession
 - (nonnull instancetype)init SWIFT_UNAVAILABLE;
 + (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
 @property (nonatomic, readonly, copy) NSDictionary<NSString *, NSNumber *> * _Nonnull safeImpressionCounter;
+- (NSInteger)impressionDepthWithZoneID:(NSString * _Nullable)zoneID SWIFT_WARN_UNUSED_RESULT;
 - (void)setStartSession;
-- (void)updateSessionWithZoneID:(NSString * _Nonnull)zoneID;
-- (void)incrementImpressionCounterWithZoneID:(NSString * _Nonnull)zoneID;
-- (void)sessionDurationWithZoneID:(NSString * _Nonnull)zoneID;
+/// Applies the session boundary and refreshes <code>sessionDuration</code> before an ad request reads it.
+- (void)refreshSession;
+- (void)updateSessionWithZoneID:(NSString * _Nullable)zoneID;
+- (void)incrementImpressionCounterWithZoneID:(NSString * _Nullable)zoneID;
+- (void)sessionDurationWithZoneID:(NSString * _Nullable)zoneID;
 - (void)setAgeOfAppSinceCreated;
 - (NSString * _Nonnull)getAgeOfApp SWIFT_WARN_UNUSED_RESULT;
 @end
@@ -2860,16 +2975,8 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly) NSInteger DEFAULT_SK
 + (NSInteger)DEFAULT_SKIP_OFFSET_WITHOUT_ENDCARD SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly) NSInteger DEFAULT_END_CARD_CLOSE_OFFSET;)
 + (NSInteger)DEFAULT_END_CARD_CLOSE_OFFSET SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly) NSInteger DEFAULT_END_CARD_CLOSE_MAX_OFFSET;)
-+ (NSInteger)DEFAULT_END_CARD_CLOSE_MAX_OFFSET SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly) NSInteger DEFAULT_REWARDED_VIDEO_MAX_SKIP_OFFSET;)
-+ (NSInteger)DEFAULT_REWARDED_VIDEO_MAX_SKIP_OFFSET SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly) NSInteger DEFAULT_INTERSTITIAL_VIDEO_MAX_SKIP_OFFSET;)
-+ (NSInteger)DEFAULT_INTERSTITIAL_VIDEO_MAX_SKIP_OFFSET SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly) NSInteger DEFAULT_REWARDED_HTML_MAX_SKIP_OFFSET;)
-+ (NSInteger)DEFAULT_REWARDED_HTML_MAX_SKIP_OFFSET SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly) NSInteger DEFAULT_INTERSTITIAL_HTML_MAX_SKIP_OFFSET;)
-+ (NSInteger)DEFAULT_INTERSTITIAL_HTML_MAX_SKIP_OFFSET SWIFT_WARN_UNUSED_RESULT;
+SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly) NSInteger DEFAULT_REWARDED_VIDEO_SKIP_OFFSET;)
++ (NSInteger)DEFAULT_REWARDED_VIDEO_SKIP_OFFSET SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly) NSInteger DEFAULT_NATIVE_CLOSE_BUTTON_OFFSET;)
 + (NSInteger)DEFAULT_NATIVE_CLOSE_BUTTON_OFFSET SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly) NSInteger DEFAULT_PC_VIDEO_SKIP_OFFSET;)
@@ -2880,8 +2987,6 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly) NSInteger DEFAULT_PC
 + (NSInteger)DEFAULT_PC_VIDEO_MAX_SKIP_OFFSET_NON_COMPANION SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly) NSInteger DEFAULT_PC_INTERSTITIAL_SKIP_OFFSET;)
 + (NSInteger)DEFAULT_PC_INTERSTITIAL_SKIP_OFFSET SWIFT_WARN_UNUSED_RESULT;
-SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly) NSInteger DEFAULT_PC_INTERSTITIAL_MAX_SKIP_OFFSET;)
-+ (NSInteger)DEFAULT_PC_INTERSTITIAL_MAX_SKIP_OFFSET SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly) NSInteger DEFAULT_PC_END_CARD_CLOSE_DELAY;)
 + (NSInteger)DEFAULT_PC_END_CARD_CLOSE_DELAY SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly) NSInteger DEFAULT_BC_END_CARD_CLOSE_DELAY;)
@@ -2896,6 +3001,20 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly) NSInteger DEFAULT_BC
 + (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
 @end
 
+SWIFT_CLASS("_TtC5NGSDK25NGSDKSkipOffsetResolution")
+@interface NGSDKSkipOffsetResolution : NSObject
+@property (nonatomic, readonly, strong) NGSDKSkipOffset * _Nullable skipOffset;
+@property (nonatomic, readonly) BOOL hasInvalidVASTSkipOffset;
+- (nonnull instancetype)init SWIFT_UNAVAILABLE;
++ (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
+@end
+
+SWIFT_CLASS("_TtC5NGSDK23NGSDKSkipOffsetResolver")
+@interface NGSDKSkipOffsetResolver : NSObject
++ (NGSDKSkipOffsetResolution * _Nonnull)resolveWithSkipOffsetChain:(NSArray<NSString *> * _Nonnull)skipOffsetChain durationString:(NSString * _Nullable)durationString remoteConfigOffset:(NSNumber * _Nullable)remoteConfigOffset remoteConfigPercentage:(NSString * _Nullable)remoteConfigPercentage sdkDefaultOffset:(NSNumber * _Nullable)sdkDefaultOffset SWIFT_WARN_UNUSED_RESULT;
+- (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
+@end
+
 SWIFT_CLASS("_TtC5NGSDK19NGSDKTargetingModel")
 @interface NGSDKTargetingModel : NSObject
 @property (nonatomic, strong) NSNumber * _Nullable age;
@@ -2904,14 +3023,17 @@ SWIFT_CLASS("_TtC5NGSDK19NGSDKTargetingModel")
 - (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
 @end
 
+SWIFT_CLASS("_TtC5NGSDK17NGSDKTimeResolver")
+@interface NGSDKTimeResolver : NSObject
++ (NSNumber * _Nullable)absoluteSecondsFromString:(NSString * _Nonnull)string SWIFT_WARN_UNUSED_RESULT;
+- (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
+@end
+
 @protocol NGSDKURLRedirectorDelegate;
 @class NGSDKSkAdNetworkModel;
 @class NSURLSession;
 @class NSURLSessionTask;
 @class NSHTTPURLResponse;
-@class NSURLRequest;
-@class NSURLSessionDataTask;
-@class NSURLResponse;
 SWIFT_CLASS("_TtC5NGSDK18NGSDKURLRedirector")
 @interface NGSDKURLRedirector : NSObject <NSURLSessionDataDelegate>
 @property (nonatomic, weak) id <NGSDKURLRedirectorDelegate> _Nullable delegate;
@@ -2948,6 +3070,8 @@ SWIFT_CLASS("_TtC5NGSDK16NGSDKVASTTracker")
 @property (nonatomic, readonly, copy) NSString * _Nonnull url;
 @property (nonatomic, readonly, copy) NSString * _Nullable beaconName;
 - (nonnull instancetype)initWithType:(NSString * _Nonnull)type url:(NSString * _Nonnull)url beaconName:(NSString * _Nullable)beaconName OBJC_DESIGNATED_INITIALIZER;
+SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, copy) NSString * _Nonnull parserErrorType;)
++ (NSString * _Nonnull)parserErrorType SWIFT_WARN_UNUSED_RESULT;
 - (BOOL)shouldBeTriggered SWIFT_WARN_UNUSED_RESULT;
 - (void)addToTriggeredTrackersList;
 + (void)cleanTriggeredTrackersList;
@@ -2991,6 +3115,8 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, copy) NSString * _No
 + (NSString * _Nonnull)COMPANION_CLICK_THROUGH SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, copy) NSString * _Nonnull CLICK_TRACKING;)
 + (NSString * _Nonnull)CLICK_TRACKING SWIFT_WARN_UNUSED_RESULT;
+SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, copy) NSString * _Nonnull COMPANION_CLICK_TRACKING;)
++ (NSString * _Nonnull)COMPANION_CLICK_TRACKING SWIFT_WARN_UNUSED_RESULT;
 SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, copy) NSString * _Nonnull PROGRESS;)
 + (NSString * _Nonnull)PROGRESS SWIFT_WARN_UNUSED_RESULT;
 - (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
