@@ -18,7 +18,7 @@ let package = Package(
         .binaryTarget(name: "SmaatoSDKNativeBinary", path: "SmaatoSDKNative.xcframework"),
         .binaryTarget(name: "SmaatoSDKUnifiedBiddingBinary", path: "SmaatoSDKUnifiedBidding.xcframework"),
         .binaryTarget(name: "SmaatoSDKInAppBiddingBinary", path: "SmaatoSDKInAppBidding.xcframework"),
-        .binaryTarget(name: "OMSDK_Smaato", path: "OMSDK-Smaato-1.6.3/OMSDK_Smaato.xcframework"),
+        .binaryTarget(name: "OMSDK_Smaato", path: "OMSDK-Smaato-1.6.7/OMSDK_Smaato.xcframework"),
 
         .target(
             name: "SmaatoSDKDependencies",
